@@ -1,110 +1,33 @@
-# Discord Bot Store
+# Loja Digital · Discord
 
-> **Conteúdo Educativo** - Projeto de estudo sobre desenvolvimento de bots para Discord, integração com gateways de pagamento e gerenciamento de produtos digitais.
+Loja de produtos digitais com catálogo web e um bot de atendimento para Discord.
 
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](#)
-[![Discord.js](https://img.shields.io/badge/Discord.js-14-5865F2?style=flat-square&logo=discord&logoColor=white)](#)
-[![MongoDB](https://img.shields.io/badge/MongoDB-7.x-47A248?style=flat-square&logo=mongodb&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
+## Como explorar
 
-## Sobre o Projeto
+Explore o catálogo e o carrinho com uma conta de teste. A interface web e o bot são aplicações independentes.
 
-Bot Discord para venda de produtos digitais com suporte a múltiplos métodos de pagamento (PIX, MercadoPago, PayPal).
+## Desenvolvimento local
 
-### Objetivo Educativo
+O projeto usa React, TypeScript e Vite. Use Node.js 22.13+ e npm. Na raiz do repositório, execute
 
-- Desenvolvimento de bots Discord com Discord.js v14
-- Integração com gateways de pagamento (OpenPix, MercadoPago, PayPal)
-- Modelagem de dados com MongoDB/Mongoose
-- Sistema de assinaturas e VIP roles
-- Gerenciamento de cupons e chaves de ativação
-
-## Funcionalidades
-
-### Produtos
-- Cadastro de produtos via comando slash
-- Gerenciamento de estoque e chaves
-- Entrega automática via DM
-
-### Pagamentos
-- **PIX** (OpenPix) - QR Code instantâneo
-- **MercadoPago** - Checkout Redirecionado
-- **PayPal** - Pagamento web
-
-### Assinaturas
-- Planos VIP mensais (R$19,90/mês)
-- Atribuição automática de cargo Discord
-- Renovação e cancelamento
-
-### Cupons
-- Criação de cupons com desconto
-- Limites de uso
-- Validade configurável
-
-## Tecnologias
-
-| Tecnologia | Uso |
-|------------|-----|
-| Node.js | Runtime |
-| Discord.js v14 | API Discord |
-| MongoDB/Mongoose | Banco de dados |
-| OpenPix API | Pagamento PIX |
-| MercadoPago API | Pagamento cartão |
-| PayPal API | Pagamento web |
-
-## Como Rodar
-
-```bash
-cd "Bot discod"
-npm install
-# Configure o .env com suas credenciais
-node deploy-commands.js
-node index.js
+```sh
+cd web
+npm ci --legacy-peer-deps
 ```
 
-## Configuração (.env)
+Inicie com `npm run dev` e abra o endereço indicado pelo terminal.
 
-```env
-DISCORD_TOKEN=seu_token
-CLIENT_ID=seu_client_id
-OPENPIX_API_KEY=sua_api_key
-MERCADOPAGO_ACCESS_TOKEN=seu_token
-PAYPAL_CLIENT_ID=seu_client_id
-PAYPAL_CLIENT_SECRET=seu_secret
-MONGODB_URI=mongodb://localhost:27017/loja
-```
+## Onde alterar
 
-## Estrutura
+- [Estrutura da aplicação](web/src/App.tsx)
+- [`src/App.tsx`](web/src/App.tsx)
+- [Dependências e comandos](web/package.json)
 
-```
-Bot discod/
-├── index.js              # Bot principal
-├── deploy-commands.js    # Deploy dos comandos
-├── models/
-│   ├── Produto.js        # Modelo de produto
-│   ├── Cupom.js          # Modelo de cupom
-│   └── Assinatura.js     # Modelo de assinatura
-├── commands/
-│   ├── addproduto.js     # Adicionar produto
-│   ├── addchave.js       # Adicionar chave
-│   ├── addcupom.js       # Adicionar cupom
-│   ├── assinatura.js     # Gerenciar assinatura
-│   └── vendas.js         # Relatório de vendas
-├── utils/
-│   ├── criarPix.js       # Criar pagamento PIX
-│   ├── verificarPix.js   # Verificar pagamento
-│   ├── mercadoPago.js    # Integração MercadoPago
-│   └── paypal.js         # Integração PayPal
-└── .env                  # Variáveis de ambiente
-```
+A loja usa armazenamento local para simular contas. Use apenas dados fictícios. O bot fica em bot/ e exige configuração separada. Mantenha os tokens fora do frontend e do Git.
 
-## Autor
+Para configurar o bot, use [bot/.env.example](bot/.env.example) como modelo para `bot/.env`. Instale as dependências em `bot` com `npm ci`. Para carregar o ambiente local, o comando em `bot/` é `node --env-file=.env index.js`. Revise as integrações e as permissões do bot em um servidor de testes. O fluxo de pagamentos não foi validado.
 
-**Rafael Melinsky** - Desenvolvedor Full Stack
+## Validação e publicação
 
-- GitHub: [@melinskyRf](https://github.com/melinskyRf)
-- Site: [devmelinsky.site](https://devmelinsky.site)
+Use `npm run lint` para verificar o código. Gere a versão de produção com `npm run build`. Publique o conteúdo de `dist/`. Configure o servidor para devolver `index.html` ao abrir uma rota do aplicativo diretamente.
 
----
-
-> 📚 **Conteúdo Educativo** - Para aprender sobre bots Discord e pagamentos.
